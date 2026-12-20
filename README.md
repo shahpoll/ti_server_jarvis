@@ -4,6 +4,8 @@ At **+1% short-axis strain**, two bulk calculations support **ν = 1** for the l
 
 [Bulk topology](#bulk-topology-at-1-strain) · [Edge localization](#edge-localization) · [Helical spin texture](#local-helical-spin-texture) · [Ribbon connectivity](#ribbon-connectivity) · [ICAP corrections](docs/corrections.md)
 
+**Research contributions.** The original [ICAP 2025 study](docs/icap.md#conference-record) was a collaboration between Shahriar Pollob, Apu Das, Mohammad Dilwar Ali Alvee and M. Shahnoor Rahman. Pollob subsequently investigated the strain dependence of the electronic structure, bulk topology, edge localization and spin texture presented here.
+
 ## Strain and band overlap
 
 In these PBE calculations with spin-orbit coupling, the **signed indirect gap** rises from **−124.16 meV** at zero strain to **−47.57 meV** at +1.0% and **+5.49 meV** at +1.75%. The **minimum direct gap decreases** over the same interval, from 141.52 to 129.86 meV.
@@ -12,7 +14,7 @@ In these PBE calculations with spin-orbit coupling, the **signed indirect gap** 
 
 **(a)** The indirect gap compares the conduction minimum and valence maximum anywhere in the sampled zone. Negative values mean band overlap. **(b)** The direct gap compares both bands at the same momentum before taking the minimum. **(c)** Each point uses a separate relaxation at +1.75%. Lines connect calculated points as a guide to the eye. [Numerical tables](benchmark/results/summary.md) · [Methods](benchmark/README.md) · [Convergence checks](docs/validation.md)
 
-> **ICAP 2025 correction.** The [conference calculation](docs/icap.md) used a different structure and pseudopotentials. Its −298.2 meV path gap belongs to that archive. The original claims of a verified Z₂ index, helical edge states, quantized spin Hall conductivity and a 5 meV fit are [withdrawn](docs/corrections.md).
+> **ICAP 2025 correction.** The [conference calculation](docs/icap.md) used a different structure and pseudopotentials. Its −298.2 meV path gap belongs to that archive. The original claims of a verified Z₂ index, helical edge states, quantized spin Hall conductivity and a 5 meV fit [were not established by the archived calculations](docs/corrections.md).
 
 ### Which axis is stretched?
 
