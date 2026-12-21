@@ -191,9 +191,9 @@ def draw(source, output):
         plan.plot([x-.39, x+.19], [sign*b/2]*2, color=style.INK, lw=.68, clip_on=False)
     dimension(plan, (-a/2, y), (a/2, y), ACCENT)
     dimension(plan, (x, -b/2), (x, b/2))
-    plan.text(0, y-.53, r"$a_0 = 3.484$ Å   (strain direction)", color=ACCENT,
+    plan.text(0, y-.53, r"$a_0 = 3.484$ Å   ($x$, strain axis)", color=ACCENT,
               va="top", ha="center", fontsize=9.75)
-    plan.text(x+.48, 0, r"$b = 6.292$ Å   (fixed)", va="center", rotation=90,
+    plan.text(x+.48, 0, r"$b = 6.292$ Å   ($y$, fixed)", va="center", rotation=90,
               ha="left", fontsize=9.75)
 
     project(tilt, tile(motif, 5, 2), oblique_basis(10, 34), (18.65, 10.55))
@@ -202,5 +202,12 @@ def draw(source, output):
         side.plot([sign*b/2]*2, [-3.23, -2.6], color=style.INK, lw=.6, clip_on=False, scaley=False)
     dimension(side, (-b/2, -3.05), (b/2, -3.05))
     side.text(0, -3.38, r"$b$", fontsize=10.5, ha="center", va="top")
-    fig.savefig(output)
+    # Cartesian basis on the side projection. The layer normal is z.
+    for dx, dy, label in ((1, 0, "$y$"), (0, 1, "$z$")):
+        x, z = -8.35, -3.27
+        side.annotate("", xy=(x+dx, z+dy), xytext=(x, z), annotation_clip=False,
+                      arrowprops=dict(arrowstyle="->", color=style.INK, lw=.85,
+                                      shrinkA=0, shrinkB=0, mutation_scale=8))
+        side.text(x+1.5*dx, z+1.5*dy, label, ha="center", va="center", clip_on=False)
+    style.save(fig, output)
     plt.close(fig)

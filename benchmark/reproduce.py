@@ -156,26 +156,21 @@ def plot(gaps, extension, checks, path):
         a = axes[i]
         vals = [getattr(gaps[BASE, x, "refined"], key) for x in xs[:-1]]
         vals.append(getattr(extension, key))
-        a.set(xlim=(-.73, 1.98), xlabel=r"Short-axis strain, $\varepsilon$ (%)",
+        a.set(xlim=(-.73, 1.98), xlabel=r"Short-axis strain $\varepsilon_{xx}$ (%)",
               ylabel=ylabel, xticks=[-.5, 0, .5, 1, 1.75],
               xticklabels=["−0.5", "0", "0.5", "1.0", "1.75"])
         if i == 0:
             a.set(ylim=(-190, 36), yticks=[-150, -100, -50, 0])
+            a.axhspan(-190, 0, color="#F0F3F6", zorder=0)
             a.axhline(0, lw=.7, color=style.GRAY, ls=(0, (4, 3)))
             a.annotate(f"+{vals[-1]:.2f}", (xs[-1], vals[-1]), xytext=(.94, 17),
                        color=color, ha="center", va="center", fontsize=9,
                        arrowprops=dict(arrowstyle="-", lw=.68, color=color,
                                        shrinkA=1, shrinkB=3))
-            for j in [1, 3]:
-                a.annotate(f"−{abs(vals[j]):.2f}", (xs[j], vals[j]),
-                           xytext=(4, -8), textcoords="offset points",
-                           fontsize=8.4, color=color, va="top")
+            a.text(.93, .088, "Band overlap", color=style.GRAY,
+                   ha="right", va="center", transform=a.transAxes, fontsize=9)
         else:
             a.set(ylim=(127.6, 148.9), yticks=[130, 135, 140, 145])
-            for j in [1, 3, 4]:
-                a.annotate(f"{vals[j]:.2f}", (xs[j], vals[j]),
-                           xytext=(7, 8.8) if j < 4 else (-5, 18.5), textcoords="offset points",
-                           ha="center", fontsize=8.4, color=color)
         style.panel(a, "ab"[i])
         a.xaxis.set_minor_locator(MultipleLocator(.125))
         a.yaxis.set_minor_locator(MultipleLocator(10 if i == 0 else 1))
@@ -183,24 +178,21 @@ def plot(gaps, extension, checks, path):
                mfc=color if i == 0 else "white", zorder=4)
     a = axes[2]
     style.panel(a, "c")
-    a.text(.58, .955, r"$\varepsilon = +1.75\%$", ha="center", va="top",
+    a.text(.58, .955, r"$\varepsilon_{xx} = +1.75\%$", ha="center", va="top",
            transform=a.transAxes, fontsize=10)
     a.set(xlim=(-.37, 1.37), ylim=(6.15, 13.3), yticks=list(range(7, 14)),
           xticks=[0, 1], xticklabels=[r"$18\times 9\times 1$", r"$24\times 12\times 1$"],
           ylabel=r"$E_{\mathrm{g}}^{\mathrm{ind}}$ (meV)", xlabel="SCF mesh")
     a.yaxis.set_minor_locator(MultipleLocator(.5))
     series = {(r["mesh"], r["width"]): r["indirect_meV"] for r in checks}
-    for width, color, marker, ls, offset in [
-        (.005, style.BLUE, "o", "-", 7.7), (.010, style.RUST, "s", "--", -9.0)
+    for width, color, marker, ls in [
+        (.005, style.BLUE, "o", "-"), (.010, style.INK, "D", "--")
     ]:
         vals = [series[(mesh, width)] for mesh in ("18x9", "24x12")]
         a.plot([0, 1], vals, ls=ls, marker=marker, mfc="white" if width == .005 else color,
-               color=color, ms=4.8, mew=1, label=f"{width:.3f} Ry")
-        for j, val in enumerate(vals):
-            a.annotate(f"{val:.2f}", (j, val), xytext=(0, offset),
-                       textcoords="offset points", ha="center", va="center", fontsize=8.7)
-    a.legend(loc="center", bbox_to_anchor=(.50, .435), fontsize=9)
-    fig.savefig(path)
+               color=color, ms=4.8, mew=1, label=rf"$\sigma_{{\rm MV}}={width:.3f}$ Ry")
+    a.legend(loc="center", bbox_to_anchor=(.50, .46), fontsize=9)
+    style.save(fig, path)
     plt.close(fig)
 
 
@@ -251,7 +243,8 @@ def main():
                   "## Relaxed controls at +1.75%", "",
                   "All four cases share 1,370 sampled momenta. The spread measures sensitivity "
                   "to the settings. A higher tensile cutoff still needs testing. "
-                  "[Data and protocol](../relaxed/README.md)", "",
+                  "[Data and protocol](../relaxed/README.md) · "
+                  "[Separate width and geometry effects](../relaxed/README.md#what-changes-when-the-ions-move)", "",
                   "| SCF mesh | Smearing (Ry) | Indirect (meV) | Min direct (meV) |",
                   "|---|---:|---:|---:|"])
     for r in checks:

@@ -12,14 +12,16 @@ The structure, pseudopotentials and number of valence electrons differ from thos
 
 ![QE and reconstructed Wannier bands along Γ → X → M → Γ → Y, with the signed differences below. The largest discrepancy is on Γ to X.](../figures/bands.png)
 
-The displayed zero is the archived non-self-consistent (NSCF) mesh reference, −2.8364 eV. Open symbols show QE ranks 52 and 53. Solid lines connect Wannier ranks 26 and 27 evaluated at the same momenta. The lower panel uses the unshifted difference in each pair. [Every plotted value](../results/path.tsv) · [Rank assignment and uncertainty](methods.md)
+**(a)** The dashed line marks the archived non-self-consistent (NSCF) mesh reference, −2.8364 eV. Open symbols show QE ranks 52 and 53. Solid lines connect Wannier ranks 26 and 27 evaluated at the same momenta. Segment lengths follow distance in reciprocal space.
+
+**(b)** Subtracting the QE energy from the corresponding Wannier energy gives the signed difference. The largest discrepancy occurs at fractional coordinates (0.30, 0) on Γ–X. Both panels show all 81 path stations, including Γ twice. Only the 75 points outside the input mesh enter the RMS comparison above. [Every plotted value](../results/path.tsv) · [Rank assignment and uncertainty](methods.md)
 
 ## What the archive supports
 
 - **Bulk bands.** The closest same-momentum separation on the recorded QE path is 92.9 meV. The upper band reaches its minimum on Γ to X and the lower band reaches its maximum on Γ to Y, giving a signed indirect gap of −298.2 meV. These describe the printed path. The full-zone minimum direct gap and the numerical uncertainty of the physical gap remain open.
 - **Interpolation.** Dividing each hopping block by its multiplicity and using the shortest periodic images for each orbital pair changes the reconstruction substantially. The maximum discrepancy drops from 714.18 to 175.93 to 0.0127 meV as those corrections are applied. [Comparison script](../scripts/calc_rms.py) · [Numerical results](../results/metrics.json)
-- **Ribbon.** An energy crossing selected a state spread across about 28 of 30 cells. Corrected hoppings yield examples with strong boundary weight, but a necessary time-reversal check fails away from the input mesh. [Eigenvector and symmetry checks](corrections.md)
-- **Optical response.** The archived Kubo file gives a symmetric optical response versus photon energy. Its nonzero xy component conflicts with the mirror symmetry of the recorded cell. [Corrected real and imaginary components](../figures/optical.png)
+- **Ribbon.** The original energy-crossing rule selected a state spread across about 28 of 30 cells. With corrected hoppings, the [ribbon calculation](../figures/ribbon.png) shows the probability in the first three cells of strips 30 and 40 cells wide along *y*. The plot includes levels within ±300 meV of the NSCF reference at *kₓ* = ±0.30 × 2π/*a* along the short axis. The inset resolves two levels with high boundary weight separated by 1.24 meV. Proximity in energy cannot identify time-reversed partners. The model fails a necessary time-reversal check away from the input mesh. [Eigenvector and symmetry checks](corrections.md)
+- **Optical response.** The archived Kubo calculation gives the symmetric *xy* component of the optical charge conductivity, normalized to the supercell volume. Its nonzero value conflicts with the mirror symmetry of the recorded cell. [Archived real and imaginary components](../figures/optical.png)
 
 ## Reproduce the analysis
 

@@ -1,6 +1,6 @@
 # Reproducing the relaxed-ion strain benchmark
 
-From the repository root, install the [pinned dependencies](../requirements.txt) in a Python 3.13 environment. Run `sh benchmark/reproduce.sh` to regenerate the table and all eight study figures under `build/benchmark/`. The command uses the active Python environment and the saved energy and ribbon tables. [Computed gaps, slopes and momenta](results/summary.md) · [Numerical checks](../docs/validation.md)
+From the repository root, install the [pinned dependencies](../requirements.txt) in a Python 3.13 environment. Run `sh benchmark/reproduce.sh` to regenerate the table and all nine study figures under `build/benchmark/`. The command uses the active Python environment and the saved energy and ribbon tables. For print versions including the archive figures, run `python scripts/check_study.py --pdf`. The driver writes individual PDFs with embedded fonts under `build/print/`. [Computed gaps, slopes and momenta](results/summary.md) · [Numerical checks](../docs/validation.md)
 
 At +1% strain, see the [bulk invariant](topology/README.md), [spin and velocity data](spin/README.md) and [ribbon connectivity](connectivity/README.md). Each supplement separates checks on the saved quantities from the original electronic structure calculation.
 
@@ -35,7 +35,7 @@ The analysis checks the case inventory, all 91 uniform momenta, unique coordinat
 
 ## Projection and tensile extension
 
-The [projected gap map](results/overlap-map.png) uses 57 positive-side and zone-center slices at four strains, all on the 12 × 6 × 1 density at 90/360 Ry. Each row gives the parallel momentum (`ky_frac`), number of sampled transverse momenta (`n_kx`), the transverse momenta of the two extrema and their energies in eV. At fixed parallel momentum the script computes 1000 times the difference between the conduction minimum and valence maximum. It checks the result against the stored gap and finds adjacent negative and positive slices. Extra transverse samples can lower the separation. At both ±0.5% endpoints the same boundary brackets were recovered on common momenta with the 18 × 9 × 1 density. [Projected extrema](data/projected-extrema.tsv) · [Boundary intervals](results/summary.md#sampled-long-edge-overlap-boundaries)
+The [projected gap map](results/overlap-map.png) uses 57 positive-side and zone-center slices at four strains, all on the 12 × 6 × 1 density at 90/360 Ry. Each row gives the parallel momentum (`ky_frac`), number of sampled transverse momenta (`n_kx`), the transverse momenta of the two extrema and their energies in eV. At fixed parallel momentum the script computes 1000 times the difference between the conduction minimum and valence maximum. It checks the result against the stored gap and finds adjacent negative and positive slices. The magnified view marks each of these pairs with open rings. Extra transverse samples can lower the separation. At both ±0.5% endpoints the same boundary brackets were recovered on common momenta with the 18 × 9 × 1 density. [Projected extrema](data/projected-extrema.tsv) · [Boundary intervals](results/summary.md#sampled-long-edge-overlap-boundaries)
 
 The [strain figure](results/strain-response.png) uses the matched energy table for +1.75%. A separate search history records seven stages, comprising the initial 338-point search, the union with a half-shifted 96 × 48 × 1 grid, and five successive refinements around competing extrema. The coordinate pairs in this record are integer multiples of 1/3072 of the short- and long-axis reciprocal vectors, with zero out-of-plane momentum. Each entry summarizes all momenta accumulated up to that stage. [Tensile search history](data/tensile-search.json)
 
@@ -43,7 +43,15 @@ The matched energy table contains the union of sampled momenta for each fixed de
 
 ## Additional controls at +1.75%
 
-The [fixed-ion calculations](mesh_width/README.md) retain the baseline geometry and compare 177 common momenta. The [four additional relaxations](relaxed/README.md) vary the density mesh and smearing width, relax each geometry and compare 1,370 common momenta. Panel (c) of the strain figure uses this second set. The two sets answer different questions.
+Three comparisons separate the numerical settings from their influence on the forces and coordinates.
+
+| Question | What is held fixed? | Common momenta |
+|---|---|---:|
+| [How sensitive are the bands to mesh and width?](mesh_width/README.md) | Original baseline geometry | 177 |
+| [What if each setting gets its own relaxation?](relaxed/README.md) | Short-axis strain, long axis and cell height | 1,370 |
+| [Which coordinates account for the gap change?](relaxed/README.md#what-changes-when-the-ions-move) | Cell and 24 × 12 × 1 density mesh. Vary width and geometry independently, then move one Te pair at fixed width. | 1,387 |
+
+Panel (c) of the strain figure uses the second comparison. Run `python3 -B benchmark/relaxed/controls.py` to reproduce the third with the standard library. The [figure](relaxed/controls.png) shows why an electronic smearing test and a full relaxation give opposite trends.
 
 The [crystal structure](results/structure.png) uses the force-checked zero-strain coordinates in [final.tsv](inputs/final.tsv). The [drawing code](geometry.py) translates the cell origin to center the W pair, repeats the cell in the plane and projects the resulting lattice along z, at an oblique angle and along x. The dashed outline encloses one six-atom cell. The paler sites in the top view are periodic copies. The panel scales differ, with equal length scales along both axes within each view.
 

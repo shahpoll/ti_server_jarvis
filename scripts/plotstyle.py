@@ -1,4 +1,7 @@
 """Plot settings shared by the archive and strain analyses."""
+import os
+from pathlib import Path
+
 import matplotlib as mpl
 from matplotlib.ticker import AutoMinorLocator
 
@@ -33,6 +36,16 @@ def apply():
         "svg.hashsalt": "WTe2", "svg.fonttype": "path", "pdf.fonttype": 42,
         "savefig.dpi": DPI, "savefig.facecolor": "white",
     })
+
+def save(fig, destination, **kwargs):
+    """Write the usual raster output and optionally a separate print copy."""
+    fig.savefig(destination, **kwargs)
+    print_dir = os.environ.get("WTE2_PDF_DIR")
+    if print_dir:
+        name = destination.name if hasattr(destination, "write") else destination
+        pdf = Path(print_dir) / (Path(name).stem + ".pdf")
+        fig.savefig(pdf, format="pdf", dpi=DPI, metadata={"CreationDate": None})
+
 
 def panel(ax, letter, x=0.04, y=0.96):
     return ax.text(x, y, f"({letter})", transform=ax.transAxes,

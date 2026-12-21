@@ -4,6 +4,8 @@ set -eu
 cd "$(dirname "$0")/.."
 python_bin="${PYTHON:-python3}"
 "$python_bin" -B benchmark/reproduce.py --output build/benchmark
+"$python_bin" -B benchmark/relaxed/controls.py --json --output build/benchmark/controls.png \
+    > build/benchmark/controls-report.json
 scratch="$(mktemp -d build/benchmark/replay.XXXXXXXX)"
 trap 'rmdir "$scratch" 2>/dev/null || true' EXIT
 "$python_bin" -B benchmark/long_edge/plot_ribbon.py --snapshot --output "$scratch/localized-p010.png"

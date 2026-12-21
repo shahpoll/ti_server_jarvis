@@ -1,4 +1,5 @@
 """Run the offline checks and rebuild the strain study and ICAP figures."""
+import argparse
 from pathlib import Path
 import os
 import subprocess
@@ -17,6 +18,13 @@ def run(*args, out=None):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pdf", action="store_true", help="Also write print figures to build/print")
+    args = parser.parse_args()
+    if args.pdf:
+        print_dir = ROOT / "build" / "print"
+        print_dir.mkdir(exist_ok=True, parents=True)
+        os.environ["WTE2_PDF_DIR"] = str(print_dir)
     output = ROOT / "build" / "benchmark"
     output.mkdir(exist_ok=True, parents=True)
     os.environ.setdefault("MPLCONFIGDIR", str(ROOT / "build" / "matplotlib"))
@@ -25,6 +33,9 @@ def main():
     run("benchmark/inputs/verify.py", "--data", "benchmark/data")
     with (output / "mesh-width.json").open("w", encoding="utf-8") as stream:
         run("benchmark/mesh_width/replay.py", "--source", "benchmark/data/matched-band-edges.tsv",
+            out=stream)
+    with (output / "controls-report.json").open("w", encoding="utf-8") as stream:
+        run("benchmark/relaxed/controls.py", "--json", "--output", "build/benchmark/controls.png",
             out=stream)
     run("benchmark/reproduce.py", "--output", "build/benchmark")
     reference = ROOT / "benchmark" / "results" / "summary.md"

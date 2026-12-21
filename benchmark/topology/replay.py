@@ -199,20 +199,20 @@ def plot(saved, output):
         ax.set(xlim=(0, .5), ylim=(-.025, 1.025),
                xlabel=(r"$k_y b/(2\pi)$" if axis == 0 else r"$k_x a/(2\pi)$"),
                xticks=[0, .1, .2, .3, .4, .5], yticks=[0, .2, .4, .6, .8, 1])
-        ax.set_title(r"Loop along $k_x$" if axis == 0 else r"Loop along $k_y$",
+        ax.set_title(r"Wilson loop along $k_x$" if axis == 0 else r"Wilson loop along $k_y$",
                      fontsize=10.5, pad=5)
         style.panel(ax, "ab"[axis], x=0, y=1.07)
         style.minor(ax)
-    axes[0].set_ylabel(r"Wilson phase $\theta/(2\pi)$")
+    axes[0].set_ylabel(r"Wilson eigenphase $\theta_n/(2\pi)$")
     from matplotlib.lines import Line2D
     fig.legend(handles=[
         Line2D([], [], color=style.BLUE, marker="o", ms=2.4, lw=.8,
-               label=r"1T$^\prime$-WTe$_2$, $\varepsilon_{xx}=+1\%$"),
+               label=r"$N=28$, $\varepsilon_{xx}=+1\%$"),
         Line2D([], [], color=style.RUST, marker="o", markerfacecolor="none",
-               lw=.9, ls="--", label=r"Crossing at $\theta/(2\pi)=0.47$")
+               lw=.9, ls="--", label=r"Reference $\theta/(2\pi)=0.47$")
     ], loc="outside lower center", ncol=2, fontsize=9, columnspacing=2.5)
     output.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(output, format="png", dpi=style.DPI)
+    style.save(fig, output, format="png", dpi=style.DPI)
 
 
 def main():

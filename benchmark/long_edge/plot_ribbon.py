@@ -18,6 +18,7 @@ import plotstyle as style
 TRACK = replay.HERE / "diagnostics" / "localization.tsv"
 TRACK_HASH = "b8c3a9b2dab4fba3ba4d2c5b9bebec7b899dd7ed1601df045dfe9c4ef1d9de2d"
 Q_SCALE = 393216
+Q_LABEL = r"Long-edge momentum $q=k_y b/(2\pi)$"
 
 
 def weights():
@@ -41,20 +42,21 @@ def weights():
 def spectrum(ax, edge):
     bulk = analyze.checked_rows(replay.MAP, analyze.MAP_HASH)
     q = [float(r["ky_frac"]) for r in bulk]
-    for key, label, color in [("conduction_eV", "DFT conduction minimum", style.BLUE),
-                              ("valence_eV", "DFT valence maximum", style.RUST)]:
+    for key, label, color, marker in [
+            ("conduction_eV", "DFT conduction minimum", style.RUST, "^"),
+            ("valence_eV", "DFT valence maximum", style.BLUE, "o")]:
         energies = [1000 * (float(r[key]) - analyze.EF) for r in bulk]
-        ax.plot(q, energies, "o-", color=color, ms=2.5, label=label)
+        ax.plot(q, energies, marker=marker, color=color, ms=2.7, label=label)
     # Plot every passing state at its own energy. Opposite edges nearly coincide.
     ax.scatter([float(r["ky"]) for r in edge],
                [1000 * (float(r["energy_eV"]) - analyze.EF) for r in edge],
                marker="D", s=17, color=style.INK, edgecolors="white", linewidths=0.65,
-               zorder=4, label="Ribbon levels")
-    ax.axhline(0, color=style.GRAY, ls=":", lw=0.7, zorder=0)
+               zorder=4, label="Selected ribbon levels")
+    ax.axhline(0, color=style.GRAY, ls=(0, (3, 3)), lw=.55, zorder=0)
     ax.set(xticks=[0, 1/24, 1/12, 1/8, 1/6],
            xticklabels=[r"$\Gamma$", "1/24", "1/12", "1/8", "1/6"],
            xlim=(-.006, .173), ylim=(-155, 275), yticks=[-100, 0, 100, 200],
-           xlabel=r"Long-edge momentum $q$", ylabel=r"$E-E_{\mathrm{ref}}$ (meV)")
+           xlabel=Q_LABEL, ylabel=r"$E-E_{\mathrm{ref}}$ (meV)")
     style.minor(ax)
     ax.legend(loc="upper left", bbox_to_anchor=(0.015, 0.88))
 
@@ -71,7 +73,7 @@ def localization(ax):
     ax.set(xlim=(.08295, .09412), ylim=(47, 62.5), yticks=[48, 50, 52, 54, 56, 58, 60, 62],
            xticks=[1/12, .086, .089, .092, 3/32],
            xticklabels=["1/12", "0.086", "0.089", "0.092", "3/32"],
-           xlabel=r"Long-edge momentum $q$", ylabel="Weight in outer three cells (%)")
+           xlabel=Q_LABEL, ylabel="Weight in outer three cells (%)")
     style.minor(ax, x=None)
     ax.legend(loc="upper left", bbox_to_anchor=(0.015, 0.88))
     zoom.set(xlim=(.08410, .08435), ylim=(49.6, 50.4), yticks=[49.7, 50, 50.3],
@@ -101,7 +103,7 @@ def main():
         left = fig.subplots()
     spectrum(left, edge)
     with args.output.open("xb") as out:
-        fig.savefig(out, format="png", dpi=style.DPI)
+        style.save(fig, out, format="png", dpi=style.DPI)
 
 
 if __name__ == "__main__":

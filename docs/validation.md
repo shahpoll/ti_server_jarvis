@@ -38,7 +38,11 @@ The baseline maximum force component was 0.00007946 Ry/bohr. The three other set
 
 In the [separately relaxed calculations](../benchmark/relaxed/README.md), the 18 × 9 × 1 and 24 × 12 × 1 meshes each use both widths. All four final geometries meet the force criterion. On 1,370 common momenta, narrowing the smearing increases the indirect gap from +7.384 to +11.047 meV on the first mesh and from +7.497 to +11.336 meV on the second. The largest change between meshes at fixed width is below 0.30 meV. Both the self-consistent potential and the geometry can contribute. The different mesh pairs and k samples prevent isolating the effect of relaxation by subtracting the two comparisons.
 
-The narrow-width optimizations reported BFGS warnings. The band runs printed floating point flags after completion. The [run notes](../benchmark/relaxed/README.md#limits) record the outstanding checks. Separate variations of tensile cutoffs, force tolerance and cell height remain open. Intermediate strains could narrow the sampled interval of sign change. The compressed-endpoint cutoff shift cannot bound the tensile gap.
+The [24 × 12 × 1 comparison](../benchmark/relaxed/README.md#what-changes-when-the-ions-move) resolves this ambiguity by recalculating each width on both relaxed geometries. Across 1,387 common momenta, doubling the width at fixed geometry changes the gap by +0.623 or +0.610 meV. Transferring the geometry at fixed width changes it by −4.450 or −4.462 meV. The two effects oppose each other. At 0.005 Ry the antisymmetric Te3/Te6 displacement alone gives −3.769 meV.
+
+A [five-momentum CPU comparison](../benchmark/relaxed/cpu-edges.tsv) checks the GPU eigenvalues at three saved potentials. It cannot establish that those densities are converged. The 0.0028 meV mixed displacement difference is smaller than the largest recorded discrepancy against the SCF edges (0.02466 meV). That diagnostic gives no error bound for the mixed difference.
+
+The narrow-width optimizations reported BFGS warnings. The band runs printed floating point flags after completion. The [run notes](../benchmark/relaxed/README.md#limits) record the outstanding checks. Separate variations of plane-wave cutoffs under tension, force tolerance and cell height remain open. Intermediate strains could narrow the sampled interval of sign change. The compressed-endpoint cutoff shift cannot bound the tensile gap.
 
 ## Comparison with Zhao and colleagues
 

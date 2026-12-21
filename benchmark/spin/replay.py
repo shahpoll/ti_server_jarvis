@@ -19,19 +19,22 @@ def figure(records, failures):
     FigureCanvasAgg(fig)
     axes = fig.subplots(2, 2, sharey=True)
     fig.subplots_adjust(left=.096, bottom=.114, top=.872, right=.974, wspace=.068, hspace=.32)
-    colors = [style.BLUE, style.RUST, style.TEAL]
+    components = [(style.BLUE, "o"), (style.RUST, "^"), (style.TEAL, "s")]
     for i, branch in enumerate(BRANCHES):
         for j, edge in enumerate(SIDES):
             ax = axes[i, j]
             rows = sorted((r for r in records
                            if (r["branch"], r["edge"], r["width"]) == (branch, edge, 64)),
                           key=lambda r: r["tick"])
+            first = min(r["k"] for r in rows)
+            ax.axvspan(-first, first, color="#F3F5F7", lw=0, zorder=-1)
+            ax.text(0, .32, "Unsampled", color=style.GRAY, ha="center", fontsize=8.5)
             ax.axhline(0, lw=.6, color="#AAB3BB", zorder=0)
             for sign, factor in zip(SIGNS, (1, -1)):
                 q = [factor * r["k"] for r in rows]
-                for k, color in enumerate(colors):
-                    ax.plot(q, [r[sign]["spin"][k] for r in rows], marker="o", ms=1.95,
-                            mec=color, mfc=color, mew=.25, color=color, lw=.86)
+                for k, (color, marker) in enumerate(components):
+                    ax.plot(q, [r[sign]["spin"][k] for r in rows], marker=marker, ms=1.55,
+                            mec=color, mfc=color, mew=.12, color=color, lw=.68)
                 excluded = [factor*r["k"] for r in rows if failures[branch, r["tick"]]]
                 # Separate the two closest failure marks vertically, preserving q.
                 for index, x in enumerate(excluded):
@@ -49,13 +52,14 @@ def figure(records, failures):
             ax.tick_params(axis="x", length=2.5)
             style.minor(ax, x=None)
             style.panel(ax, "abcd"[2*i+j], x=.035, y=.967)
-    handles = [Line2D([], [], color=c, lw=1.5, label=rf"$\langle S_{name}\rangle$")
-               for c, name in zip(colors, "xyz")]
+    handles = [Line2D([], [], color=c, marker=m, ms=3.1, lw=1,
+                      label=rf"$\langle S_{name}\rangle$")
+               for (c, m), name in zip(components, "xyz")]
     handles.append(Line2D([], [], color=style.INK, marker="|", ms=6, ls="none",
-                          label="Failed combined checks"))
+                          label="Failed joint test across both widths and edges"))
     fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(.534, 1), ncol=4,
                columnspacing=1.65, fontsize=9)
-    fig.supxlabel(r"Long-edge momentum $q$", fontsize=10.5, x=.533, y=.014)
+    fig.supxlabel(r"Long-edge momentum $q=k_y b/(2\pi)$", fontsize=10.5, x=.533, y=.014)
     fig.supylabel(r"64-cell spin expectation ($\hbar/2$)", fontsize=10.5, x=.012, y=.49)
     return fig
 
@@ -72,7 +76,7 @@ def main():
         print(f"{branch} branch passed at {sum(decisions)} of {len(decisions)} momentum magnitudes")
     fig = figure(records, failures)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(args.output, format="png", dpi=style.DPI)
+    style.save(fig, args.output, format="png", dpi=style.DPI)
 
 
 if __name__ == "__main__":

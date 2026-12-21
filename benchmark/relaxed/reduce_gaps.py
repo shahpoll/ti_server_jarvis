@@ -19,7 +19,10 @@ CASES = {
 
 def _check_files(folder):
     """Verify the complete data inventory before parsing any tables."""
-    names = set(CASES.values()) | {"geometries.tsv"}
+    names = set(CASES.values()) | {
+        "geometries.tsv", "controls.json", "cpu-edges.tsv", "R05-010.tsv",
+        "R10-005.tsv", "Te36-y.tsv", "Te36-z.tsv", "Te36-yz.tsv",
+    }
     for line in (folder / "SHA256SUMS").read_text(encoding="ascii").splitlines():
         digest, name = line.split("  ", 1)
         if name not in names:

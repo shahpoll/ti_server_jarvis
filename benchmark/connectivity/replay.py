@@ -129,15 +129,16 @@ def draw(result, output):
     style.apply()
     fig, axes = plt.subplots(1, 2, figsize=(8.0, 3.65),
                              gridspec_kw={"width_ratios": [1.38, 1]})
-    fig.subplots_adjust(left=.091, right=.979, bottom=.156, top=.877, wspace=.206)
+    fig.subplots_adjust(left=.091, right=.979, bottom=.17, top=.877, wspace=.206)
     ax, zoom = axes
     val, cond = "#DCE7F1", "#F2E4D8"
     q = np.arange(97)/DEN
-    v, c = (np.array([p[key] - REF for p in projection]) for key in ("v", "c"))
-    levels = np.array([(int(r["tick"])/DEN, float(r["E_eV"])-REF)
+    # Source records and the pairing tests use eV. Plot every energy in meV.
+    v, c = (1000 * np.array([p[key] - REF for p in projection]) for key in ("v", "c"))
+    levels = np.array([(int(r["tick"])/DEN, 1000 * (float(r["E_eV"]) - REF))
                        for r in read_table("levels.tsv") if r["width"] == "64"])
     for j, a in enumerate(axes):
-        lb, ub = [(-.75, .51), (-.15, .265)][j]
+        lb, ub = [(-750, 510), (-150, 265)][j]
         a.fill_between(q, lb, v, color=val, lw=0)
         a.fill_between(q, c, ub, color=cond, lw=0)
         a.fill_between(q, v, c, where=v >= c, interpolate=True, color="#B9B2BC", lw=0)
@@ -147,38 +148,39 @@ def draw(result, output):
         a.scatter(*levels.T, color="#7B838B", s=4 if not j else 8, lw=0, alpha=.6)
         for b, color in zip(EDGE, (style.BLUE, style.RUST)):
             for is_return, series in enumerate((seed[b], other[b])):
-                a.scatter(np.array(list(series))/DEN, list(series.values()),
+                a.scatter(np.array(list(series))/DEN, 1000 * np.array(list(series.values())),
                           s=(10 if is_return else 8)*(1.9 if j else 1),
                           marker="D" if is_return else "o", zorder=4,
                           facecolor="white" if is_return else color,
                           edgecolor=color, linewidth=.8 if is_return else .2)
-        a.set(ylim=(lb, ub), xlim=(0, .1695 if j else .5), xlabel=r"Long-edge momentum $q$")
+        a.set(ylim=(lb, ub), xlim=(0, .1695 if j else .5),
+              xlabel=r"Long-edge momentum $q=k_y b/(2\pi)$")
         style.minor(a, x=4)
         style.panel(a, "ab"[j], x=.037, y=.95)
     ax.set_xticks([0, .125, .25, .375, .5], ["Γ", "1/8", "1/4", "3/8", "Y"])
     zoom.set_xticks(np.arange(5)/24, ["Γ", "1/24", "1/12", "1/8", "1/6"])
-    zoom.set_yticks([-.1, 0, .1, .2])
-    ax.set_ylabel(r"$E-E_{\mathrm{ref}}$ (eV)")
+    zoom.set_yticks([-100, 0, 100, 200])
+    ax.set_ylabel(r"$E-E_{\mathrm{ref}}$ (meV)")
     for b, color, shift in zip(EDGE, (style.BLUE, style.RUST), (37, -32)):
-        y = centers[64, b]
+        y = 1000 * centers[64, b]
         ax.scatter(.5, y, s=24, facecolor="white", edgecolor=color,
                    linewidth=1.05, zorder=5, clip_on=False)
-        ax.annotate(f"{y*1000:+.1f} meV".replace("-", "−"), xy=(.5, y),
+        ax.annotate(f"{y:+.1f} meV".replace("-", "−"), xy=(.5, y),
                     xytext=(-13, shift), textcoords="offset points",
                     ha="right", va="center", color=color, fontsize=9,
                     arrowprops=dict(arrowstyle="-", shrinkB=4, color=color, lw=.65))
-    zoom.annotate("Overlap", xy=(.013, 0), xytext=(.012, .085),
+    zoom.annotate("Bulk overlap", xy=(.013, 0), xytext=(.012, 85),
                   arrowprops=dict(arrowstyle="->", lw=.7, color=style.INK), fontsize=9)
     handles = [Patch(facecolor=val, label="Projected valence"),
                Patch(facecolor=cond, label="Projected conduction"),
                Line2D([], [], marker="o", ls="", ms=3.5, color=style.INK, label="Seed arm"),
                Line2D([], [], marker="D", mfc="white", ls="", ms=3.6,
                       color=style.INK, label="Return arm"),
-               Line2D([], [], marker=".", ls="", color="#7B838B", label="Ribbon levels")]
-    fig.legend(handles=handles, loc="upper center", ncols=5, bbox_to_anchor=(.525, 1),
-               handlelength=1.25, columnspacing=1.35, fontsize=9)
+               Line2D([], [], marker=".", ls="", color="#7B838B", label="Selected ribbon levels")]
+    fig.legend(handles=handles, loc="upper center", ncols=5, bbox_to_anchor=(.515, 1),
+               handlelength=1.25, columnspacing=1.15, fontsize=9)
     output.parent.mkdir(exist_ok=True, parents=True)
-    fig.savefig(output)
+    style.save(fig, output)
     plt.close(fig)
 
 

@@ -4,7 +4,7 @@ At +1% short-axis strain, states on the same edge at opposite momenta have appro
 
 ![Full-state spin components versus signed momentum for each edge and branch of the 64-cell ribbon. Marks at the bottom flag failures of the combined test.](spin-texture.png)
 
-The 64-cell curves show the full spin expectation in units of ħ/2 along the short axis (x), long edge (y) and sheet normal (z). Momentum q is a fraction of the long-axis reciprocal vector. The lower branch covers magnitudes from 1/12 to 1/6 and the upper from 1/8 to 1/6. Each line joins samples of one sign only. Black marks flag magnitudes that fail the combined 40-cell and 64-cell test. The two closest marks in the upper row are offset vertically.
+The 64-cell curves show the full spin expectation in units of ħ/2 along the short axis (x), long edge (y) and sheet normal (z). Momentum q is a fraction of the long-axis reciprocal vector. The lower branch covers magnitudes from 1/12 to 1/6 and the upper from 1/8 to 1/6. The shaded central intervals are unsampled. Each line joins samples of one sign only. Black marks flag magnitudes that fail the combined 40-cell and 64-cell test. The two closest marks in the upper row are offset vertically.
 
 For example, the left edge of the 64-cell ribbon gives the following [lower-branch pair](pairs.json) at momentum numerator 36864. The spin axis changes along the branch.
 

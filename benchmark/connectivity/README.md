@@ -2,7 +2,7 @@
 
 At +1% short-axis strain, two groups of edge levels are resolved at Y. The lower group approaches the valence bands on both of its visible arms. The upper group approaches the conduction bands on both arms. Near Γ the bulk projections overlap. We cannot follow an isolated state continuously from valence to conduction through that region.
 
-![Full projected bulk spectrum with accepted lower and upper edge tracks and a close view of the overlap near the zone center.](connectivity.png)
+![Projected bulk boundaries and selected ribbon levels with accepted lower and upper edge tracks and a close view of the overlap near the zone center.](connectivity.png)
 
 **(a)** The full half-zone runs from Γ to Y. **(b)** The same calculation near Γ shows the projected overlap in grey violet. The continua come from the fitted model, with the valence edge in blue and conduction edge in tan. Dots in grey show selected 64-cell eigenvalues. Filled circles follow pairs selected at *q* = 1/8. Open diamonds follow their companion pairs back from Y. Blue and rust symbols represent the lower and upper groups. The two large circles at Y mark the means of four levels per group in the 64-cell calculation.
 

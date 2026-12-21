@@ -40,7 +40,7 @@ The [fixed-ion control](../mesh_width/README.md) changes the electronic settings
 
 ## Relaxed controls at +1.75%
 
-All four cases share 1,370 sampled momenta. The spread measures sensitivity to the settings. A higher tensile cutoff still needs testing. [Data and protocol](../relaxed/README.md)
+All four cases share 1,370 sampled momenta. The spread measures sensitivity to the settings. A higher tensile cutoff still needs testing. [Data and protocol](../relaxed/README.md) · [Separate width and geometry effects](../relaxed/README.md#what-changes-when-the-ions-move)
 
 | SCF mesh | Smearing (Ry) | Indirect (meV) | Min direct (meV) |
 |---|---:|---:|---:|

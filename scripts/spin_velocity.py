@@ -48,7 +48,7 @@ def draw(values, path):
     labels = (r"$E-E_{\mathrm{ref}}$ (meV)", r"$\langle S_y \rangle$ ($\hbar/2$)",
               r"$v_y$ ($10^5$ m s$^{-1}$)")
     for i, a in enumerate(axes):
-        a.set(xlim=(-.189, .189), xlabel=r"Long-edge momentum $q$", ylabel=labels[i],
+        a.set(xlim=(-.189, .189), xlabel=r"$q=k_y b/(2\pi)$", ylabel=labels[i],
               ylim=((-104, -12), (-1.16, 1.16), (-1.82, 1.82))[i])
         a.set_xticks(np.arange(-2, 3)/12, ["−1/6", "−1/12", "0", "1/12", "1/6"])
         a.xaxis.set_minor_locator(MultipleLocator(1/48))
@@ -61,7 +61,7 @@ def draw(values, path):
             q, y = data[0], data[i+1]
             k = np.flatnonzero(abs(q) == 3/32).item()
             a.axvline(q[k], color=style.GRAY, lw=.5, ls=(0, (3, 3)), alpha=.64)
-            a.plot(q, y, color=color, lw=1, marker="o", ms=2.05, mew=0)
+            a.plot(q, y, color=color, lw=1, marker="o" if q[k] < 0 else "s", ms=2.3, mew=0)
             a.plot(q[k], y[k], color=color, marker="o", ms=5.2,
                    mfc="white", mew=1.12, zorder=3)
             if i == 0:
@@ -78,7 +78,7 @@ def draw(values, path):
         axes[0].annotate("", xy=(m*3/32, -51), xytext=(m*.045, -56),
                          arrowprops=dict(arrowstyle="->", color=style.GRAY, lw=.6))
     path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(path)
+    style.save(fig, path)
     plt.close(fig)
 
 

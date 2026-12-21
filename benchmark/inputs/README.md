@@ -2,7 +2,7 @@
 
 The eight original cases comprise the unstrained pilot, six strain and sensitivity runs through +1.0%, and the +1.75% extension. [cases.tsv](cases.tsv) connects each input to its coordinate parent, density mesh, cutoff, largest final force component, point counts and recorded charge-density SHA-256. [final.tsv](final.tsv) gives all 48 Cartesian positions and orthogonal cell lengths in bohr. The first seven cases retain the original geometry table's 12 decimal places. The final six rows come directly from the [relaxed +1.75% record](p0175.json). Its first W atom has y = 11.50108118850368 bohr. The +1.75% **starting** input has y = 11.50318131229814 bohr.
 
-Four [separately relaxed controls](../relaxed/README.md) at +1.75% have their own final geometries, force records and band energies. The eight input cases here exclude those controls.
+Four [separately relaxed controls](../relaxed/README.md) at +1.75% have their own final geometries, force records and band energies. Two of those geometries also serve as endpoints for [five fixed-ion tests](../relaxed/README.md#what-changes-when-the-ions-move). Their [case records](../relaxed/controls.json) give the coordinates and potential identities. These additional controls are outside the eight input cases here.
 
 ## Check a standalone copy
 
